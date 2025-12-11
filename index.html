@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal portfolio of Jonathan Sánchez, a QA engineer with experience in software testing, automation, and user experience design and more I guess"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <header>
+      <nav role="navigation" aria-label="Main navigation">
+        <button
+          class="hamburger"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <ul class="nav-menu" id="nav-menu">
+          <li class="nav-menu-option">
+            <a href="#about" tabindex="0">About</a>
+          </li>
+          <li class="nav-menu-option">
+            <a href="#projects" tabindex="0">Projects</a>
+          </li>
+          <li class="nav-menu-option">
+            <a href="#skills" tabindex="0">Skills</a>
+          </li>
+          <li class="nav-menu-option">
+            <a href="#contact" tabindex="0">Contact</a>
+          </li>
+          <li class="nav-menu-option"><a href="#home" tabindex="0">Home</a></li>
+        </ul>
+      </nav>
+    </header>
+    <section id="about" role="region" aria-labelledby="about-heading">
+      <h2 id="about-heading">About me</h2>
+      <p>
+        Hello, my name's Jonathan Sánchez, I've worked in the IT industry for ~5
+        years, mostly as a QA enginner, but I've also done some coding and even
+        UX Design
+      </p>
+    </section>
+    <section id="projects" role="region" aria-labelledby="projects-heading">
+      <h3 id="projects-heading">My Projects:</h3>
+      <article>
+        <figure>
+          <img
+            src="placeholder.png"
+            alt="Preview of Nidux mobile app redesign showing improved user interface"
+          />
+          <figcaption>Nidux mobile app redesign</figcaption>
+        </figure>
+        <p>
+          A mobile application redesign project that improved user experience
+          and accessibility across both Android and iOS platforms.
+        </p>
+      </article>
+      <article>
+        <figure>
+          <img
+            src="placeholder.png"
+            alt="Preview of automation framework dashboard with testing tools"
+          />
+          <figcaption>Automation frameworks</figcaption>
+        </figure>
+        <p>
+          Various automation frameworks built with modern testing tools to
+          streamline quality assurance processes.
+        </p>
+      </article>
+      <article>
+        <figure>
+          <img
+            src="placeholder.png"
+            alt="Preview of design system components showing consistent UI elements"
+          />
+          <figcaption>Design systems</figcaption>
+        </figure>
+        <p>
+          A collection of design systems created for theoretical projects,
+          focusing on consistency and scalability.
+        </p>
+      </article>
+    </section>
+    <section id="skills" role="region" aria-labelledby="skills-heading">
+      <h3 id="skills-heading">My Skills:</h3>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript/Typescript</li>
+        <li>UX Design</li>
+        <li>React</li>
+        <li>Cypress</li>
+        <li>Playwright</li>
+      </ul>
+    </section>
+    <section
+      id="contact"
+      class="contact"
+      role="region"
+      aria-labelledby="contact-heading"
+    >
+      <h3 id="contact-heading">Contact Me</h3>
+      <form class="contact-form" role="form" aria-label="Contact form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your name"
+            required
+            aria-required="true"
+            aria-describedby="name-error"
+          />
+          <span class="error-msg" id="name-error" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="your.email@example.com"
+            required
+            aria-required="true"
+            aria-describedby="email-error"
+          />
+          <span class="error-msg" id="email-error" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Tell me something..."
+            required
+            aria-required="true"
+            aria-describedby="message-error"
+          ></textarea>
+          <span class="error-msg" id="message-error" aria-live="polite"></span>
+        </div>
+        <button type="submit" role="button" tabindex="0">Send Message</button>
+      </form>
+    </section>
+    <div id="project-modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-overlay"></div>
+      <div class="modal-container" role="document">
+        <button type="button" class="modal-close" aria-label="Close">×</button>
+        <div class="modal-content"></div>
+      </div>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>

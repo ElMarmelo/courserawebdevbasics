@@ -1,0 +1,335 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* Hamburger button (hidden by default on desktop) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  gap: 4px;
+}
+
+.hamburger span {
+  width: 100%;
+  height: 3px;
+  background-color: #333;
+  transition: 0.3s;
+}
+
+/* Navigation menu */
+.nav-menu {
+  list-style-type: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #f2f2f2;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #333;
+  padding: 5px 10px;
+}
+
+.nav-menu a:hover {
+  background-color: #ddd;
+}
+
+#about {
+  padding: 20px;
+  text-align: center;
+}
+
+#about-heading {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+#projects {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#projects article {
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+#projects article figure {
+  flex-shrink: 0;
+}
+
+#projects article .content {
+  flex: 1;
+}
+
+figure img {
+  margin: 0;
+  max-width: 100px;
+  max-height: 100px;
+}
+
+#skills {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#contact {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  font-family: Arial, sans-serif;
+}
+
+#contact h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 24px;
+  color: #333;
+}
+
+#contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#contact label {
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+#contact input[type="text"],
+#contact input[type="email"],
+#contact textarea {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+#contact input[type="text"]:focus,
+#contact input[type="email"]:focus,
+#contact textarea:focus {
+  border-color: #888;
+  outline: none;
+}
+
+#contact textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+#contact button {
+  align-self: flex-end;
+  padding: 12px 30px;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#contact button:hover {
+  background-color: #555;
+}
+
+.error-msg {
+  color: #c62828;
+  font-size: 13px;
+  margin-top: 6px;
+  min-height: 18px;
+}
+
+.input-error {
+  border-color: #c62828 !important;
+  box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.08);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #444;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group textarea:focus {
+  border-color: #888;
+  outline: none;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Mobile-first responsive styles */
+@media (max-width: 600px) {
+  /* Show hamburger and hide menu by default */
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    width: 100%;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  /* When checkbox is checked, show menu */
+  #menu-toggle:checked + .hamburger + .nav-menu {
+    display: flex;
+  }
+
+  /* Projects */
+  #projects article {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  figure img {
+    max-width: 80px;
+    max-height: 80px;
+  }
+
+  /* Contact */
+  #contact {
+    margin: 20px 15px;
+    padding: 20px;
+  }
+
+  #contact button {
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 400px) {
+  /* Global adjustments */
+  body {
+    font-size: 14px;
+  }
+
+  #about-heading {
+    font-size: 20px;
+  }
+
+  /* Contact form */
+  #contact h2 {
+    font-size: 20px;
+  }
+
+  #contact input[type="text"],
+  #contact input[type="email"],
+  #contact textarea {
+    font-size: 14px;
+  }
+}
+
+#projects article {
+  cursor: pointer;
+}
+
+#project-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 1000;
+}
+
+#project-modal.open {
+  display: block;
+}
+
+#project-modal .modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#project-modal .modal-container {
+  position: relative;
+  max-width: 800px;
+  margin: 5vh auto;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+}
+
+#project-modal .modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: #333;
+}
+
+#project-modal .modal-content img {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+  #project-modal .modal-container {
+    margin: 10vh 12px;
+    width: auto;
+  }
+}
